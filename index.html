@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lời Chúc 20/10 - Từ Anh Đến Em</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ["Georgia", "serif"],
+            },
+            colors: {
+              "pink-soft": "#ffeef0",
+              "pink-light": "#ff69b4",
+              "pink-deep": "#ff1493",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* Thêm CSS tùy chỉnh cho fade effect */
+      .slide {
+        opacity: 0;
+        transition: opacity 0.8s ease-in-out;
+      }
+      .slide.active {
+        opacity: 1;
+      }
+      .dot {
+        transition: background-color 0.3s ease;
+      }
+      .dot.active {
+        background-color: #ff69b4 !important;
+      }
+      /* Đảm bảo ảnh sắc nét hơn */
+      .slide {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+      }
+      /* Ẩn controls của audio để chỉ nghe nền */
+      #background-music {
+        display: none;
+      }
+      /* Nút toggle audio */
+      .audio-toggle {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 30;
+        background: rgba(255, 105, 180, 0.8);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        transition: background 0.3s;
+      }
+      .audio-toggle:hover {
+        background: #ff1493;
+      }
+      .audio-toggle.hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body
+    class="m-0 p-0 bg-gradient-to-r from-pink-soft to-white font-serif h-screen flex flex-col md:flex-row overflow-y-auto"
+  >
+    <!-- Nút toggle audio (ẩn sau khi bật) -->
+    <button id="audio-toggle" class="audio-toggle">🔊</button>
+
+    <!-- Left Panel (Text) - Order: dưới trên mobile, trái trên desktop -->
+    <div
+      class="order-2 md:order-1 w-full md:w-2/5 bg-pink-soft p-4 sm:p-6 md:p-10 flex flex-col justify-center items-center text-center flex-1 md:flex-none"
+    >
+      <div
+        class="text-4xl sm:text-5xl md:text-6xl text-pink-light mb-2 md:mb-5"
+      >
+        ♥
+      </div>
+      <div
+        class="text-2xl sm:text-3xl md:text-4xl text-pink-deep italic mb-1 md:mb-2 drop-shadow-sm"
+      >
+        Lời Chúc 20/10
+      </div>
+      <div
+        class="text-[18px] sm:text-[18px] md:text-2xl text-pink-light mb-4 md:mb-8"
+      >
+        20 Tháng 10, 2025
+      </div>
+      <div
+        class="text-sm sm:text-[18px] md:text-lg text-gray-700 leading-relaxed mb-4 md:mb-5 text-left max-w-full px-2 md:px-0"
+      >
+        <p>Vợ yêu của anh,</p>
+        <p>
+          Đọc những dòng này, anh muốn ôm em thật chặt và nói rằng anh thương em
+          vô cùng. Anh biết thời gian này em phải chịu đựng nhiều, cả về thể
+          chất lẫn tinh thần. Nhưng em hãy nhớ, trong mắt anh, em là người phụ
+          nữ kiên cường nhất. Những lần đi khám, những lo âu, tất cả chỉ là
+          những thử thách nhỏ mà chúng ta đang cùng nhau vượt qua. Hãy để anh
+          san sẻ bớt gánh nặng ấy với em. Đừng tự trách mình, đừng lo lắng quá
+          nhiều. Dù kết quả thế nào đi nữa, tình yêu của anh dành cho em và gia
+          đình mình vẫn vẹn nguyên. Chúng ta hãy cứ nhẹ nhàng bước từng bước
+          một, tin vào tương lai tươi sáng mà hai ta đang cùng nhau xây đắp. Em
+          cứ việc dựa vào anh, anh sẽ luôn là điểm tựa vững chắc nhất của em.
+          Nghỉ ngơi thật tốt nhé, vì chúng ta còn cả một hành trình đẹp đẽ phía
+          trước!
+        </p>
+      </div>
+      <div
+        class="text-xs sm:text-sm md:text-base text-pink-deep italic mb-6 md:mb-10 px-2 md:px-0"
+      >
+        "Em là người phụ nữ tuyệt vời nhất anh từng biết. Ngày 20/10 này, anh
+        chúc em luôn vui khỏe, xinh đẹp và hạnh phúc. Chúng ta sẽ sớm có tin vui
+        thôi! Yêu em mãi mãi. 💕"
+      </div>
+    </div>
+
+    <!-- Right Panel (Slider) - Order: trên trên mobile, phải trên desktop -->
+    <div
+      class="order-1 md:order-2 w-full md:w-3/5 relative flex items-center justify-center overflow-hidden flex-1"
+    >
+      <div class="slider-container w-full h-full relative">
+        <div class="slider relative w-full h-full overflow-hidden" id="slider">
+          <!-- Slides will be added by JS -->
+        </div>
+        <!-- Overlay chỉ ở phần dưới để text rõ hơn, giảm độ mờ tổng thể -->
+        <div
+          class="absolute bottom-0 left-0 w-full h-1/3 bg-gradient-to-t from-white/80 to-transparent pointer-events-none z-5"
+        ></div>
+        <div
+          class="absolute bottom-16 sm:bottom-20 md:bottom-24 left-1/2 -translate-x-1/2 text-2xl sm:text-3xl md:text-5xl text-white italic drop-shadow-2xl text-center z-10 px-2 md:px-0"
+          id="couple-name"
+        >
+          Thủy Tiên Vợ Yêu
+        </div>
+        <!-- Dots container -->
+        <div
+          id="dots"
+          class="absolute bottom-4 sm:bottom-8 md:bottom-12 left-1/2 -translate-x-1/2 flex space-x-2 z-20"
+        ></div>
+      </div>
+    </div>
+
+    <!-- Audio nền - Thêm muted để autoplay được (sẽ unmute sau tương tác) -->
+    <audio id="background-music" loop muted autoplay preload="auto">
+      <source src="./mp.mp3" type="audio/mpeg" />
+      <source src="./music/background.ogg" type="audio/ogg" />
+      Trình duyệt của bạn không hỗ trợ audio. Hãy tải file nhạc về và mở thủ
+      công nhé!
+    </audio>
+
+    <script>
+      const images = ["./images/1.jpg", "./images/2.jpg", "./images/3.jpg"];
+      let currentSlide = 0;
+      const slider = document.getElementById("slider");
+      const dotsContainer = document.getElementById("dots");
+      const audio = document.getElementById("background-music");
+      const toggleBtn = document.getElementById("audio-toggle");
+      let isPlaying = false;
+
+      // Tạo slides và dots
+      images.forEach((img, index) => {
+        const slide = document.createElement("div");
+        slide.classList.add(
+          "slide",
+          "absolute",
+          "top-0",
+          "left-0",
+          "w-full",
+          "h-full",
+          "bg-cover",
+          "bg-center"
+        );
+        slide.style.backgroundImage = `url(${img})`;
+        // Đảm bảo ảnh load và không bị mờ do resize
+        slide.style.backgroundSize = "cover";
+        slide.style.backgroundPosition = "center";
+        slider.appendChild(slide);
+
+        const dot = document.createElement("div");
+        dot.classList.add(
+          "dot",
+          "w-2",
+          "h-2",
+          "sm:w-2",
+          "sm:h-2",
+          "md:w-3",
+          "md:h-3",
+          "rounded-full",
+          "bg-white/50",
+          "hover:bg-white",
+          "cursor-pointer"
+        );
+        dot.onclick = () => goToSlide(index);
+        dotsContainer.appendChild(dot);
+      });
+
+      const slides = document.querySelectorAll(".slide");
+      const dots = document.querySelectorAll(".dot");
+
+      function updateSlider() {
+        slides.forEach((slide, index) => {
+          if (index === currentSlide) {
+            slide.classList.add("active");
+          } else {
+            slide.classList.remove("active");
+          }
+        });
+
+        dots.forEach((dot, index) => {
+          if (index === currentSlide) {
+            dot.classList.add("active");
+          } else {
+            dot.classList.remove("active");
+          }
+        });
+      }
+
+      function changeSlide(n) {
+        currentSlide = (currentSlide + n + images.length) % images.length;
+        updateSlider();
+      }
+
+      function goToSlide(n) {
+        currentSlide = n;
+        updateSlider();
+      }
+
+      // Auto-play mỗi 3 giây
+      setInterval(() => changeSlide(1), 3000);
+
+      // Touch/swipe cho mobile
+      let startX = 0;
+      let startY = 0; // Thêm để tránh scroll conflict
+      slider.addEventListener("touchstart", (e) => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      });
+      slider.addEventListener("touchend", (e) => {
+        let endX = e.changedTouches[0].clientX;
+        let endY = e.changedTouches[0].clientY;
+        let deltaX = startX - endX;
+        let deltaY = Math.abs(startY - endY);
+        if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > deltaY) {
+          // Chỉ swipe ngang nếu deltaX lớn hơn deltaY
+          if (deltaX > 0) changeSlide(1);
+          else changeSlide(-1);
+        }
+      });
+
+      updateSlider(); // Khởi tạo
+
+      // Xử lý autoplay: Bắt đầu muted, unmute + play khi tương tác
+      function toggleAudio() {
+        if (isPlaying) {
+          audio.pause();
+          toggleBtn.textContent = "🔇";
+          isPlaying = false;
+        } else {
+          audio
+            .play()
+            .then(() => {
+              audio.muted = false;
+              toggleBtn.textContent = "🔊";
+              isPlaying = true;
+            })
+            .catch((e) => console.log("Không thể phát nhạc:", e));
+        }
+      }
+
+      // Event cho nút toggle
+      toggleBtn.addEventListener("click", toggleAudio);
+
+      // Tự động unmute và play khi click bất kỳ đâu (kể cả slider), chỉ lần đầu
+      document.addEventListener(
+        "click",
+        () => {
+          if (!isPlaying && audio.muted) {
+            audio.muted = false;
+            audio
+              .play()
+              .then(() => {
+                isPlaying = true;
+                toggleBtn.textContent = "🔊";
+                toggleBtn.classList.add("hidden"); // Ẩn nút sau khi bật
+              })
+              .catch((e) => console.log("Autoplay bị chặn:", e));
+          }
+        },
+        { once: true }
+      );
+
+      // Ẩn nút sau 5 giây nếu không tương tác (tùy chọn)
+      setTimeout(() => {
+        if (!isPlaying) {
+          toggleBtn.classList.add("hidden");
+        }
+      }, 5000);
+    </script>
+  </body>
+</html>
